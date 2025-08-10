@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joining Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="NavBar">
+        <form action="/Homepage.html" method="post">
+            <a href="/Homepage.html#home"><img src="griffin logo.png"></a>
+        </form>
+        <ul>
+            <li><a href="/Homepage.html">Home</a> </li>
+            <li><a href="/Homepage.html#About">About</a> </li>
+            <li><a href="/Homepage.html#Achievements">Achievements</a></li>
+            <li><a href="/Homepage.html#Gallery">Gallery</a></li>
+            <li><a href="/Homepage.html#Contact">Join Us</a></li>
+        </ul>
+    </div>
+    <div class="form-container">
+        <h2>Join Our College Club</h2>
+        <form action="Homepage.html" method="get">
+            <div>
+
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div>
+
+                <label for="why_join_us">Why join us:</label>
+                <input type="text" id="why_join_us" name="why_join_us" required>
+
+                <label for="past_experience">Past experience:</label>
+                <input type="text" id="past_experience" name="past_experience" required>
+
+                <label for="your_achievements">Achievements:</label>
+                <input type="text" id="your_achievements" name="Achievements" required>
+            </div>
+
+            <label for="club">Select Domains:</label>
+            <select id="club" name="club" required>
+                <option value="Avionics">Avionics</option>
+                <option value="Aero Design">Aero Design</option>
+                <option value="Arduino">Arduino</option>
+                <option value="Publicity">Publicity</option>
+                <option value="Public Relations">Public Relations</option>
+            </select>
+            <input type="submit" value="Join Now">
+        </form>
+    </div>
+    <script src="form.js"></script>
+</body>
+
+</html>

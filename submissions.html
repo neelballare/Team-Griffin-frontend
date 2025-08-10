@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Submissions</title>
+    <style>
+        .submission-card {
+            border: 1px solid #ccc;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .submission-grid {
+            display: grid;
+            gap: 20px;
+            padding: 20px;
+        }
+        .back-button {
+            margin: 20px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <button class="back-button" onclick="window.location.href='Form.html'">Back to Form</button>
+    <h1 style="text-align: center;">Form Submissions</h1>
+    <div id="submissions" class="submission-grid"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const submissionsContainer = document.getElementById('submissions');
+            const submissions = JSON.parse(localStorage.getItem('clubSubmissions')) || [];
+            
+            submissions.forEach(submission => {
+                const submissionElement = document.createElement('div');
+                submissionElement.className = 'submission-card';
+                submissionElement.innerHTML = `
+                    <h3>Submission from ${submission.name}</h3>
+                    <p><strong>Email:</strong> ${submission.email}</p>
+                    <p><strong>Phone:</strong> ${submission.phone}</p>
+                    <p><strong>Why Join Us:</strong> ${submission.whyJoinUs}</p>
+                    <p><strong>Past Experience:</strong> ${submission.pastExperience}</p>
+                    <p><strong>Achievements:</strong> ${submission.achievements}</p>
+                    <p><strong>Selected Domain:</strong> ${submission.club}</p>
+                    <p><strong>Submitted:</strong> ${submission.submissionDate}</p>
+                `;
+                submissionsContainer.appendChild(submissionElement);
+            });
+        });
+    </script>
+</body>
+</html>
